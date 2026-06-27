@@ -1,0 +1,19 @@
+# Local secrets / runtime files
+.env
+.chat-key
+.github-token
+server.log
+
+# Dependencies
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temp / scratch
+*.tmp
+*.bak
