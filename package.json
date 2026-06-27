@@ -1,9 +1,0 @@
-{
-  "name": "lockdown-studios-website",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Lockdown Studios promotional website with Aura AI chat and xAI TTS",
-  "scripts": {
-    "dev": "cd local-dev && node server.js"
-  }
-}
