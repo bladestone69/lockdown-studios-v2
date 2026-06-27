@@ -20,9 +20,11 @@ function readBody(req) {
 
 function getChatKey() {
   // Vercel env var (set in dashboard or via `vercel env`)
-  if (process.env.GROK_CHAT_API_KEY) return process.env.GROK_CHAT_API_KEY;
-  if (process.env.CHAT_API_KEY) return process.env.CHAT_API_KEY;
-  return '';
+  const k1 = process.env.GROK_CHAT_API_KEY || '';
+  const k2 = process.env.CHAT_API_KEY || '';
+  const k3 = process.env.XAI_API_KEY || '';
+  console.log('[chat] env lookup: GROK_CHAT_API_KEY.len=' + k1.length + ', CHAT_API_KEY.len=' + k2.length + ', XAI_API_KEY.len=' + k3.length);
+  return k1 || k2 || k3;
 }
 
 module.exports = async (req, res) => {
@@ -62,6 +64,8 @@ module.exports = async (req, res) => {
     return res.end(JSON.stringify({ error: e.message }));
   }
 
+  console.log('[chat] forwarding to xAI, body.len=' + body.length + ', auth=***...' + key.slice(-6));
+
   return new Promise((resolve) => {
     const proxyReq = https.request({
       hostname: 'api.x.ai',
@@ -74,12 +78,14 @@ module.exports = async (req, res) => {
         'Content-Length': Buffer.byteLength(body),
       },
     }, proxyRes => {
+      console.log('[chat] upstream status: ' + proxyRes.statusCode);
       res.statusCode = proxyRes.statusCode;
       res.setHeader('Content-Type', proxyRes.headers['content-type'] || 'application/json');
       proxyRes.pipe(res);
       proxyRes.on('end', resolve);
     });
     proxyReq.on('error', e => {
+      console.log('[chat] upstream error: ' + e.message);
       res.statusCode = 502;
       res.setHeader('Content-Type', 'application/json');
       res.end(JSON.stringify({ error: 'Upstream error: ' + e.message }));
