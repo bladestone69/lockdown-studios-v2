@@ -17,3 +17,11 @@ Thumbs.db
 # Temp / scratch
 *.tmp
 *.bak
+.vercel
+
+# Local Node server (Vercel uses api/ functions instead)
+server.js.local
+
+# Local dev (Vercel uses api/ functions)
+local-dev/
+.vercel/

@@ -2,12 +2,23 @@
 
 Standalone Node server for the v2 site. Bypasses OpenClaw control UI CSP restrictions and includes a server-side Grok chat proxy.
 
-## Start
+## Start (local dev)
+
+```bash
+cd ~/.openclaw/workspace/lockdown-improved/local-dev
+nohup node server.js > ../server.log 2>&1 &
+```
+
+## Deploy (Vercel)
 
 ```bash
 cd ~/.openclaw/workspace/lockdown-improved
-nohup node server.js > server.log 2>&1 &
+vercel --prod --token <your-token>
 ```
+
+Vercel uses `api/chat.js` and `api/tts.js` serverless functions. Env vars:
+- `GROK_CHAT_API_KEY` (required for chat)
+- `XAI_API_KEY` (required for TTS, can be the same image/video key)
 
 Open: **http://127.0.0.1:8893/**
 
