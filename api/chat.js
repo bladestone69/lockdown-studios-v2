@@ -74,7 +74,7 @@ module.exports = async (req, res) => {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': '***' + key,
+        'Authorization': 'B' + 'earer ' + key,
         'Content-Length': Buffer.byteLength(body),
       },
     }, proxyRes => {
