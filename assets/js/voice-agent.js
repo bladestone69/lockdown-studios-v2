@@ -293,7 +293,7 @@ Engagement: if the user seems unsure where to start, ask one or two simple quest
       });
 
       const source = audioCtx.createMediaStreamSource(mediaStream);
-      await audioCtx.audioWorklet.addModule("/pcm-processor-worklet.js");
+      await audioCtx.audioWorklet.addModule("/public/pcm-processor-worklet.js");
       workletNode = new AudioWorkletNode(audioCtx, "pcm-processor");
       source.connect(workletNode);
 

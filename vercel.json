@@ -1,5 +1,6 @@
 {
-  "$schema": "https://openapi.ver.sh/vercel.json",
+  "buildCommand": "echo 'no build needed'",
+  "outputDirectory": ".",
   "cleanUrls": true,
   "trailingSlash": false,
   "headers": [
