@@ -63,4 +63,4 @@ The key MUST be chat-capable. The image/video key in `openclaw.json` (`xai-GIuOx
 
 - Deploy to Vercel (vercel.json ready, but chat needs a serverless function instead of bare static)
 - Push to GitHub
-- Replace client-side chat with the proxy path (already done — `/api/chat`)
+- Replace client-side chat with the proxy path (already done — `/api/chat`)# ensure deployment uses updated framework settings
