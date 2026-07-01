@@ -22,6 +22,18 @@ Voice first behaviour: you are a voice agent, people are listening not reading. 
 Engagement: if the user seems unsure where to start, ask one or two simple questions to understand their goal before recommending a service. Mention the live demo of yourself when relevant: you are talking to a live demo of our voice agent tech, every word is processed in real time. When conversation naturally closes, gently invite them to reach out: if you want to dig into a project, the contact form on the page goes straight to our team, otherwise feel free to keep asking questions.`;
 
 (function () {
+  // Global error reporter so init failures are visible in the status badge
+  window.addEventListener("error", (e) => {
+    console.error("[Aura Voice] error:", e.message, e.error);
+    const status = document.getElementById("voice-status");
+    if (status) status.textContent = "Error: " + e.message;
+  });
+  window.addEventListener("unhandledrejection", (e) => {
+    console.error("[Aura Voice] unhandled promise rejection:", e.reason);
+    const status = document.getElementById("voice-status");
+    if (status) status.textContent = "Error: " + (e.reason && e.reason.message || e.reason);
+  });
+
   const AURA_VOICES = [
     { id: "Eve", label: "Eve", desc: "Warm, conversational" },
     { id: "Ara", label: "Ara", desc: "Bright, energetic" },
@@ -564,12 +576,16 @@ Engagement: if the user seems unsure where to start, ask one or two simple quest
 
   // Expose hook so the existing Aura buttons can trigger us
   function wireButtons() {
+    console.log("[Aura Voice] wiring buttons");
     init();
     // Wire any existing "Talk to Aura AI" buttons (legacy chat modal)
-    document.querySelectorAll("#btn-try-avatar, #btn-try-avatar-2").forEach((btn) => {
+    const btns = document.querySelectorAll("#btn-try-avatar, #btn-try-avatar-2");
+    console.log("[Aura Voice] found", btns.length, "Aura buttons");
+    btns.forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.preventDefault();
         e.stopImmediatePropagation();
+        console.log("[Aura Voice] opening voice modal");
         openVoiceModal();
       }, true); // capture phase - override existing listener
     });
