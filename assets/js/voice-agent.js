@@ -563,7 +563,7 @@ Engagement: if the user seems unsure where to start, ask one or two simple quest
   // === Boot ===
 
   // Expose hook so the existing Aura buttons can trigger us
-  document.addEventListener("DOMContentLoaded", () => {
+  function wireButtons() {
     init();
     // Wire any existing "Talk to Aura AI" buttons (legacy chat modal)
     document.querySelectorAll("#btn-try-avatar, #btn-try-avatar-2").forEach((btn) => {
@@ -573,10 +573,12 @@ Engagement: if the user seems unsure where to start, ask one or two simple quest
         openVoiceModal();
       }, true); // capture phase - override existing listener
     });
-  });
+  }
 
-  // In case DOMContentLoaded already fired
-  if (document.readyState !== "loading") {
-    init();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", wireButtons);
+  } else {
+    // DOM is already ready — run immediately
+    wireButtons();
   }
 })();
